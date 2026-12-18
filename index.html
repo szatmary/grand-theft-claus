@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Theft Claus</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #05070f; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #app { width: 100%; height: 100%; }
+    canvas { display: block; }
+
+    #hud { position: fixed; inset: 0; pointer-events: none; color: #eee; }
+    #topbar { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 8px; }
+    #healthbar-wrap { width: 220px; height: 16px; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.25); border-radius: 8px; overflow: hidden; }
+    #healthbar { height: 100%; width: 100%; background: linear-gradient(90deg, #d32f2f, #ff6659); transition: width .15s; }
+    #stats { display: flex; gap: 14px; font-size: 15px; font-weight: 600; text-shadow: 0 1px 3px #000; }
+    #wanted { font-size: 20px; letter-spacing: 3px; color: #ffcf40; text-shadow: 0 0 8px rgba(255,180,0,.7); min-height: 24px; }
+    #prompt { position: absolute; bottom: 18%; left: 50%; transform: translateX(-50%); font-size: 18px; font-weight: 600;
+      text-shadow: 0 2px 6px #000; background: rgba(0,0,0,.45); padding: 8px 18px; border-radius: 10px; display: none; }
+    #msg { position: absolute; top: 22%; left: 50%; transform: translateX(-50%); font-size: 26px; font-weight: 800;
+      color: #ffcf40; text-shadow: 0 2px 8px #000; opacity: 0; transition: opacity .3s; text-align: center; }
+    #minimap { position: absolute; top: 16px; right: 16px; width: 150px; height: 150px; border: 2px solid rgba(255,255,255,.25);
+      border-radius: 8px; background: rgba(5,10,25,.7); }
+    #title-screen { position: fixed; inset: 0; background: radial-gradient(ellipse at center, #101a33 0%, #05070f 75%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 10; color: #fff; }
+    #title-screen h1 { font-size: 64px; font-weight: 900; color: #ff4646; text-shadow: 0 4px 0 #7d1414, 0 8px 24px rgba(0,0,0,.8); letter-spacing: 2px; }
+    #title-screen h2 { font-size: 20px; font-weight: 400; color: #9fb4e8; }
+    #title-screen .controls { font-size: 15px; color: #cdd7f0; line-height: 1.9; text-align: center; }
+    #play-btn { pointer-events: auto; margin-top: 10px; font-size: 22px; font-weight: 800; color: #fff; background: #c62828;
+      border: none; border-radius: 12px; padding: 14px 48px; cursor: pointer; box-shadow: 0 6px 0 #7d1414; }
+    #play-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #7d1414; }
+    #dead-screen { position: fixed; inset: 0; background: rgba(60,0,0,.75); display: none; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px; z-index: 9; color: #fff; }
+    #dead-screen h1 { font-size: 56px; font-weight: 900; color: #ff5252; text-shadow: 0 4px 12px #000; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud">
+    <div id="topbar">
+      <div id="healthbar-wrap"><div id="healthbar"></div></div>
+      <div id="stats">
+        <span id="stat-carried">🎁 0</span>
+        <span id="stat-score">💰 0</span>
+      </div>
+      <div id="wanted"></div>
+    </div>
+    <div id="prompt"></div>
+    <div id="msg"></div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+  </div>
+
+  <div id="dead-screen"><h1>BUSTED</h1><div>Santa's elves got you. Loot confiscated.</div></div>
+
+  <div id="title-screen">
+    <h1>GRAND THEFT CLAUS</h1>
+    <h2>Rob the houses. Santa is refilling them. The elf police will not care.</h2>
+    <div class="controls">
+      <b>WASD</b> move &nbsp;·&nbsp; <b>Shift</b> sprint &nbsp;·&nbsp; <b>E</b> steal present / deliver loot<br/>
+      <b>F</b> swing crowbar &nbsp;·&nbsp; Walk into the getaway sleigh with loot to bank it
+    </div>
+    <button id="play-btn">PLAY</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
